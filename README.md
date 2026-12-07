@@ -19,23 +19,7 @@
 
 ## 安装
 
-skill 本身就是这个文件夹。把仓库克隆到对应工具的 skills 目录下即可（把 `<your-name>` 换成仓库所在的 GitHub 账号）。
-
-Windows（PowerShell）：
-
-```powershell
-git clone https://github.com/<your-name>/paper-translate-zh-tex "$env:USERPROFILE\.claude\skills\paper-translate-zh-tex"
-```
-
-```powershell
-git clone https://github.com/<your-name>/paper-translate-zh-tex "$env:USERPROFILE\.codex\skills\paper-translate-zh-tex"
-```
-
-```powershell
-git clone https://github.com/<your-name>/paper-translate-zh-tex "$env:USERPROFILE\.gemini\config\skills\paper-translate-zh-tex"
-```
-
-macOS / Linux 把路径换成 `~/.claude/skills/`、`~/.codex/skills/`、`~/.gemini/config/skills/`。
+skill 本身就是这个文件夹。把仓库克隆到对应工具的 skills 目录下即可。
 
 | 工具 | 用户级 skills 目录 |
 | --- | --- |
