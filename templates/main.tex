@@ -1,0 +1,70 @@
+% 中文译本模板（IEEE 双栏期刊版式）。其他版式见 SKILL.md“版式选择”。
+\documentclass[journal]{IEEEtran}
+\usepackage{fontspec}
+% NFSSFamily=ptm：IEEEtran 内部会显式选 ptm 字族，不加会退回 Latin Modern
+\setmainfont{Times New Roman}[NFSSFamily=ptm]
+\usepackage[slantfont,boldfont]{xeCJK}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\setCJKsansfont{SimHei}
+\xeCJKsetup{CJKecglue={\hskip 0.15em plus 0.05em minus 0.05em}}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage{array,booktabs,multirow}
+\usepackage{xcolor}
+\usepackage{lettrine}   % 中文首字下沉；\IEEEPARstart 遇到汉字会报字体错误
+\usepackage[colorlinks,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\graphicspath{{../fig/}}
+\linespread{1.12}
+
+% 图表解读：全角括号 + 墨绿色（与正文黑色、链接蓝色区分）
+\definecolor{explain}{RGB}{0,112,92}
+\newcommand{\figexplain}[1]{\par\vspace{3pt}{\footnotesize\color{explain}\noindent（#1）\par}}
+
+\newcommand{\C}[1]{\cite{b#1}}                       % [7]
+\newcommand{\CR}[2]{\cite{b#1}\textendash\cite{b#2}} % [1]–[3]
+\newcommand{\mi}[1]{\mathit{#1}}
+\newcommand{\figref}[1]{\hyperref[#1]{图~\ref*{#1}}}
+\newcommand{\tabref}[1]{\hyperref[#1]{表~\ref*{#1}}}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\IEEEkeywordsname}{关键词}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+
+\setcounter{page}{1} % 改成原文起始页码
+
+\begin{document}
+
+\title{中文标题}
+\author{原文作者名保持原样,~\IEEEmembership{IEEE高级会员}%
+\thanks{稿件信息、基金、作者单位（翻译）；邮箱、DOI 保持原样。}}
+\markboth{原刊名、卷期（保持英文）}{第一作者 \MakeLowercase{\textit{et al.}}: 中文标题}
+\maketitle
+
+\begin{abstract}
+摘要译文。
+\end{abstract}
+\begin{IEEEkeywords}
+关键词译文。
+\end{IEEEkeywords}
+
+% ---- 图的写法：子图裁成矢量 PDF，子标题用中文重排；原图中的表格用 tabular 重排并翻译
+% \begin{figure*}[!t]
+% \centering
+% \subfloat[中文子标题]{\includegraphics[height=4cm]{fig1a.pdf}}\hfil
+% \subfloat[中文子标题]{\includegraphics[height=4cm]{fig1b.pdf}}
+% \caption{中文图题。}
+% \label{fig1}
+% \figexplain{图表解读：……}
+% \end{figure*}
+
+\section{引言}
+\lettrine[lines=2,findent=1pt,nindent=0pt]{首}{}字之后的正文……
+
+\input{sec2}
+
+\input{refs}      % extract_refs.py 生成，参考文献保留英文
+\input{bios}      % 作者简介（若有）
+\input{appendix}  % 译者附注（若用户要求）
+\end{document}
