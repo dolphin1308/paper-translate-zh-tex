@@ -9,9 +9,9 @@ description: 把英文学术论文 PDF 按原版式（双栏、图表、公式�
 
 ## 环境
 
-- Python：本机用 `E:\miniconda3\envs\dolphin\python.exe`（需 PyMuPDF `fitz`、Pillow）。读取下载来的 PDF 时用 `python -I -X utf8 脚本 参数`：`-I` 防止从当前目录加载同名模块，`-X utf8` 解决 Windows 控制台 GBK 编码报错（`-I` 会忽略 `PYTHONIOENCODING`）。
-- TeX：`xelatex`（本机 TinyTeX 在 `F:\tinyTex`）。需要 IEEEtran、xeCJK、subfig、booktabs、multirow、lettrine、hyperref；缺包用 `tlmgr install 包名`。
-- 字体（Windows 自带）：Times New Roman、SimSun（正文）、SimHei（粗体）、KaiTi（斜体）。
+- Python 3.9+，需 PyMuPDF（`fitz`）和 Pillow。如果用户的全局说明（CLAUDE.md、AGENTS.md 等）指定了某个 Python 解释器或 conda 环境，就用那个；否则用 PATH 上的 `python`，先确认能 `import fitz, PIL`，缺了再 `pip install pymupdf pillow`。读取下载来的 PDF 时用 `python -I -X utf8 脚本 参数`：`-I` 防止从当前目录加载同名模块，`-X utf8` 解决 Windows 控制台 GBK 编码报错（`-I` 会忽略 `PYTHONIOENCODING`）。
+- TeX：PATH 上的 `xelatex`（TeX Live、MiKTeX、TinyTeX 均可）；不在 PATH 上时先找到它的安装位置再用完整路径调用。需要 IEEEtran、xeCJK、subfig、booktabs、multirow、lettrine、hyperref；缺包用 `tlmgr install 包名`（MiKTeX 会自动安装或用其包管理器）。
+- 字体：Windows 自带 Times New Roman、SimSun（正文）、SimHei（粗体）、KaiTi（斜体），模板按此设置。macOS / Linux 上先用 `fc-list :lang=zh` 查本机中文字体，把 `\setCJKmainfont` 等换成已有字体（如 Noto Serif CJK SC、Fandol 系列）。
 - 本 skill 的脚本在 `scripts/`，模板在 `templates/`。脚本路径以 skill 安装目录为准。
 - 工作目录分开：`src/`（原 PDF 副本）、`render/`（页面图和文字）、`fig/`（裁图）、`tex/`（LaTeX 源）、`out/`（编译检查图）。
 
